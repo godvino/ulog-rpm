@@ -1,0 +1,8 @@
+/var/log/ulogd*.log /var/log/ulogd*.pcap {
+    missingok
+    notifempty
+    sharedscripts
+    postrotate
+        /usr/bin/systemctl reload ulogd.service >/dev/null 2>&1 || true
+    endscript
+}

@@ -1,0 +1,16 @@
+[Unit]
+Description=Netfilter Userspace Logging Daemon
+Documentation=man:ulogd(8)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=forking
+PIDFile=/run/ulogd/ulogd.pid
+RuntimeDirectory=ulogd
+ExecStart=/usr/bin/ulogd --daemon --pidfile /run/ulogd/ulogd.pid
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
