@@ -1,6 +1,6 @@
 Name:           ulogd
 Version:        2.0.7
-Release:        %autorelease
+Release:        2%{?dist}
 Summary:        Userspace logging daemon for netfilter/iptables
 
 License:        GPL-2.0-only
@@ -149,4 +149,8 @@ install -Dpm 0644 %{SOURCE2} %{buildroot}%{_sysconfdir}/logrotate.d/ulogd
 %{_libdir}/ulogd/ulogd_output_DBI.so
 
 %changelog
-%autochangelog
+* Mon Dec 14 2026 Godvin Ouseph <godvvino@gmail.com> - 2.0.7-2
+- Switch ulogd.service to Type=simple to avoid pidfile SELinux denial
+
+* Mon Dec 14 2026 Godvin Ouseph <godvvino@gmail.com> - 2.0.7-1
+- Initial package for ulogd
